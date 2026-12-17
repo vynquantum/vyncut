@@ -9,7 +9,10 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository (SHA-256 safe)
+        run: |
+          git clone --depth 1 --branch "${GITHUB_HEAD_REF:-${GITHUB_REF_NAME:-main}}" \
+            "https://github.com/${GITHUB_REPOSITORY}.git" .
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
