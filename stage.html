@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1">
+<title>VynCut Motion Stage</title>
+<style>
+/* Hallmark · custom obsidian-gold · VynCut motion stage */
+@font-face {
+  font-family: 'VynInter';
+  src: url('assets/fonts/Inter-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'VynInter';
+  src: url('assets/fonts/Inter-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'VynOswald';
+  src: url('assets/fonts/Oswald-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'VynSerif';
+  src: url('assets/fonts/EBGaramond-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'VynMono';
+  src: url('assets/fonts/JetBrainsMono-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'VynMono';
+  src: url('assets/fonts/JetBrainsMono-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+}
+
+:root {
+  --font-sans: 'VynInter', sans-serif;
+  --font-display: 'VynOswald', sans-serif;
+  --font-serif: 'VynSerif', serif;
+  --font-mono: 'VynMono', monospace;
+  --ink: #FAF9F6;
+  --ink-soft: #E5E3DC;
+  --ink-muted: #A6A39B;
+  --ink-dark: #141318;
+  --paper: #FAF9F6;
+  --surface: #141318;
+  --surface-glass: rgba(20, 19, 24, 0.92);
+  --surface-pill: rgba(20, 19, 24, 0.80);
+  --panel: #1C1B22;
+  --panel-alt: #23222A;
+  --panel-subtle: rgba(250, 249, 246, 0.06);
+  --panel-track: rgba(250, 249, 246, 0.14);
+  --panel-border: rgba(250, 249, 246, 0.16);
+  --panel-border-strong: rgba(250, 249, 246, 0.24);
+  --panel-divider: rgba(250, 249, 246, 0.09);
+  --shadow-lg: 0 22px 50px rgba(10, 9, 14, 0.54);
+  --shadow-md: 0 14px 32px rgba(10, 9, 14, 0.44);
+  --shadow-text: 0 6px 20px rgba(10, 9, 14, 0.88);
+  --shadow-cap: 0 6px 18px rgba(10, 9, 14, 0.94), 0 2px 4px rgba(10, 9, 14, 0.96);
+  --accent: #D9A441;
+  --accent-ink: #141318;
+  --danger: #E11D48;
+  --ok: #10B981;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+html, body {
+  width: 1080px;
+  height: 1920px;
+  overflow: clip;
+  background: transparent;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: clip;
+  background: transparent;
+}
+
+#bg-canvas {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1920px;
+  pointer-events: none;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1920px;
+  pointer-events: none;
+}
+
+/* Behind-speaker giant slam headline (Hype Cut) */
+.hype-wrap {
+  position: absolute;
+  left: 32px;
+  right: 32px;
+  top: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.hype-word {
+  font-family: var(--font-display);
+  font-size: 192px;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-shadow: var(--shadow-text);
+}
+
+.hype-sub {
+  font-family: var(--font-sans);
+  font-size: 46px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-shadow: var(--shadow-text);
+}
+
+.hype-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 26px;
+  border-radius: 14px;
+  background: var(--danger);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 44px;
+  letter-spacing: 0.01em;
+  box-shadow: var(--shadow-md);
+}
+
+/* Polaroid / post stack behind speaker */
+.polaroid {
+  position: absolute;
+  width: 340px;
+  padding: 16px 16px 42px 16px;
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink-dark);
+  box-shadow: var(--shadow-lg);
+}
+.polaroid-img {
+  width: 100%;
+  height: 250px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: var(--panel-alt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 28px;
+  padding: 18px;
+  text-align: center;
+}
+.polaroid-cap {
+  margin-top: 14px;
+  font-family: var(--font-serif);
+  font-size: 28px;
+  color: var(--ink-dark);
+  text-align: center;
+}
+
+/* Scene location badge (e.g., Cafe / Studio / Beach) */
+.scene-pill {
+  position: absolute;
+  top: 120px;
+  left: 56px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: var(--surface-pill);
+  border: 1px solid var(--panel-border-strong);
+  color: var(--ink);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* 3D Orbiting Caption Pills */
+.orbit-pill {
+  position: absolute;
+  padding: 14px 28px;
+  border-radius: 16px;
+  background: var(--surface-glass);
+  border: 2px solid var(--accent);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 40px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: var(--shadow-md);
+  transform-origin: center center;
+}
+.orbit-pill.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--ink);
+}
+
+/* Hand / Head Tracked Pin */
+.pin-card {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 26px;
+  border-radius: 18px;
+  background: var(--paper);
+  color: var(--ink-dark);
+  font-size: 32px;
+  font-weight: 700;
+  box-shadow: var(--shadow-md);
+  white-space: nowrap;
+}
+.pin-card.dark {
+  background: var(--panel);
+  color: var(--ink);
+  border: 2px solid var(--accent);
+}
+.pin-card img {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+/* ChatGPT / Claude Split-Screen Panel (Top 44%) */
+.prompt-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1080px;
+  height: 850px;
+  background: var(--surface);
+  padding: 64px 48px 36px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border-bottom: 3px solid var(--panel-border);
+}
+.prompt-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.prompt-app-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.prompt-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.prompt-status {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  color: var(--ink-muted);
+}
+.prompt-box {
+  flex: 1;
+  background: var(--panel-alt);
+  border: 1px solid var(--panel-border);
+  border-radius: 22px;
+  padding: 34px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: clip;
+}
+.prompt-text {
+  font-family: var(--font-sans);
+  font-size: 42px;
+  line-height: 1.38;
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.prompt-cursor {
+  display: inline-block;
+  width: 4px;
+  height: 38px;
+  background: var(--accent);
+  vertical-align: -6px;
+  margin-left: 3px;
+}
+.prompt-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 18px;
+  border-top: 1px solid var(--panel-divider);
+  color: var(--ink-muted);
+  font-size: 24px;
+}
+.prompt-send {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Sticky Top Icon Strip (Reels / Carousels / Stories style) */
+.sticky-strip {
+  position: absolute;
+  top: 118px;
+  left: 60px;
+  right: 60px;
+  display: flex;
+  justify-content: center;
+  gap: 44px;
+}
+.sticky-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  opacity: 0.45;
+  transform: scale(0.92);
+}
+.sticky-item.active {
+  opacity: 1;
+  transform: scale(1.06);
+}
+.sticky-icon-box {
+  width: 108px;
+  height: 108px;
+  border-radius: 28px;
+  background: var(--panel);
+  border: 2px solid var(--panel-border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+}
+.sticky-item.active .sticky-icon-box {
+  background: var(--accent);
+  border-color: var(--ink);
+  color: var(--accent-ink);
+}
+.sticky-label {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ink);
+  text-shadow: var(--shadow-text);
+}
+
+/* Proof / Insights Card Overlay */
+.proof-card {
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  top: 930px;
+  background: var(--surface-glass);
+  border: 1px solid var(--panel-border);
+  border-radius: 24px;
+  padding: 30px 34px;
+  box-shadow: var(--shadow-lg);
+}
+.proof-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 22px;
+}
+.proof-bar-row {
+  margin-bottom: 18px;
+}
+.proof-bar-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 26px;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.proof-bar-track {
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--panel-track);
+  overflow: clip;
+}
+.proof-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.proof-img {
+  width: 100%;
+  max-height: 460px;
+  object-fit: contain;
+  border-radius: 16px;
+  display: block;
+}
+
+/* Persistent Top Hook Headline + Numbered Checklist Board */
+.top-headline-bar {
+  position: absolute;
+  top: 120px;
+  left: 60px;
+  right: 60px;
+  display: flex;
+  justify-content: center;
+}
+.top-headline-pill {
+  background: var(--surface-glass);
+  border: 2px solid var(--accent);
+  border-radius: 18px;
+  padding: 20px 34px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 54px;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  box-shadow: var(--shadow-md);
+}
+.top-headline-pill .hl {
+  color: var(--accent);
+}
+
+.checklist-board {
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  top: 890px;
+  background: var(--surface-glass);
+  border: 1px solid var(--panel-border);
+  border-radius: 22px;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: var(--shadow-lg);
+}
+.checklist-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: var(--panel-subtle);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.checklist-row.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.checklist-num {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--panel-track);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+.checklist-row.active .checklist-num {
+  background: var(--accent-ink);
+  color: var(--accent);
+}
+
+/* Floating Meta Chat-Prompt Box (Ad Demo Style) */
+.chat-toast {
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  top: 230px;
+  background: var(--surface-glass);
+  border: 1px solid var(--panel-border-strong);
+  border-radius: 20px;
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: var(--shadow-lg);
+}
+.chat-toast-text {
+  font-size: 32px;
+  line-height: 1.3;
+  color: var(--ink);
+  font-weight: 700;
+}
+.chat-toast-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Word-Synced Caption Zone */
+.caption-zone {
+  position: absolute;
+  left: 64px;
+  right: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px 14px;
+  text-align: center;
+}
+
+.cap-bold-yellow {
+  font-family: var(--font-display);
+  font-size: 74px;
+  line-height: 1.06;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-shadow: var(--shadow-cap);
+}
+.cap-bold-yellow .w-on {
+  color: var(--accent);
+  transform: scale(1.08);
+  display: inline-block;
+}
+
+.cap-pill-highlight {
+  font-family: var(--font-sans);
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+  text-shadow: var(--shadow-text);
+}
+.cap-pill-highlight .w-on {
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 4px 18px;
+  border-radius: 12px;
+  text-shadow: none;
+  display: inline-block;
+}
+
+.cap-word-box .w-chip {
+  font-family: var(--font-sans);
+  font-size: 46px;
+  font-weight: 700;
+  padding: 8px 18px;
+  border-radius: 10px;
+  background: var(--surface-glass);
+  color: var(--ink);
+}
+.cap-word-box .w-chip.w-on {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.cap-editorial-serif {
+  font-family: var(--font-serif);
+  font-size: 58px;
+  font-weight: 700;
+  color: var(--ink);
+  text-shadow: var(--shadow-text);
+}
+.cap-editorial-serif .w-on {
+  color: var(--accent);
+}
+
+/* Closing CTA Bar */
+.cta-bar {
+  position: absolute;
+  left: 84px;
+  right: 84px;
+  bottom: 112px;
+  display: flex;
+  justify-content: center;
+}
+.cta-pill {
+  background: var(--danger);
+  color: var(--ink);
+  padding: 20px 40px;
+  border-radius: 16px;
+  font-family: var(--font-display);
+  font-size: 52px;
+  letter-spacing: 0.01em;
+  box-shadow: var(--shadow-lg);
+}
+</style>
+</head>
+<body>
+<div id="root">
+  <canvas id="bg-canvas" width="1080" height="1920" aria-hidden="true"></canvas>
+  <div id="behind-layer" class="layer"></div>
+  <div id="front-layer" class="layer"></div>
+</div>
+<script>
+(() => {
+  const THEMES = {
+    'obsidian-gold': { surface: '#141318', panel: '#1C1B22', accent: '#D9A441', accentInk: '#141318', danger: '#E11D48' },
+    'bold-yellow':   { surface: '#121216', panel: '#1B1B22', accent: '#FACC15', accentInk: '#111114', danger: '#EF4444' },
+    'coral-ad':      { surface: '#18141A', panel: '#231C26', accent: '#F43F5E', accentInk: '#FFFFFF', danger: '#F43F5E' },
+    'editorial-light': { surface: '#F4F0E8', panel: '#FFFFFF', accent: '#7C5305', accentInk: '#FFFFFF', danger: '#B91C1C' },
+    'emerald-pro':   { surface: '#0E1513', panel: '#15201D', accent: '#10B981', accentInk: '#062019', danger: '#EF4444' },
+  };
+
+  const ICONS = {
+    play:   '<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor"/></svg>',
+    layers: '<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+    spark:  '<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    chart:  '<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+    code:   '<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+    bolt:   '<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    check:  '<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+    arrow:  '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>',
+  };
+
+  let PLAN = {};
+  let WORDS = [];
+  let TRACK = null;
+  let ASSETS = {};
+  let ACTIVE_THEME = THEMES['obsidian-gold'];
+
+  const bgCanvas = document.getElementById('bg-canvas');
+  const bgCtx = bgCanvas.getContext('2d');
+  const behindEl = document.getElementById('behind-layer');
+  const frontEl = document.getElementById('front-layer');
+
+  function esc(str) {
+    return String(str ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function easeOutCubic(x) { const u = clamp(x, 0, 1); return 1 - Math.pow(1 - u, 3); }
+  function easeOutBack(x) {
+    const u = clamp(x, 0, 1);
+    const c1 = 1.70158, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2);
+  }
+
+  function applyTheme(name) {
+    const t = THEMES[name] || THEMES['obsidian-gold'];
+    ACTIVE_THEME = t;
+    const r = document.documentElement.style;
+    r.setProperty('--surface', t.surface);
+    r.setProperty('--panel', t.panel);
+    r.setProperty('--accent', t.accent);
+    r.setProperty('--accent-ink', t.accentInk);
+    r.setProperty('--danger', t.danger);
+  }
+
+  window.initStage = (payload) => {
+    PLAN = payload.plan || {};
+    WORDS = payload.words || [];
+    TRACK = payload.track || null;
+    ASSETS = payload.assets || {};
+    applyTheme(PLAN.theme || 'obsidian-gold');
+    return true;
+  };
+
+  function sampleTrack(t) {
+    if (!TRACK || !TRACK.points || !TRACK.points.length) {
+      return { cx: 0.5, cy: 0.34, headTopY: 0.16, x: 0.35, y: 0.22, w: 0.3, h: 0.2 };
+    }
+    const pts = TRACK.points;
+    let lo = 0, hi = pts.length - 1;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (pts[mid].t < t) lo = mid + 1; else hi = mid;
+    }
+    return pts[lo] || pts[pts.length - 1];
+  }
+
+  // Procedural Canvas Background Worlds (zero stock images needed when user picks a built-in scene)
+  function drawProceduralBg(style, t) {
+    const ctx = bgCtx;
+    ctx.clearRect(0, 0, 1080, 1920);
+    if (!style || style === 'none' || style === 'custom') return;
+
+    if (style === 'obsidian-studio') {
+      const g = ctx.createLinearGradient(0, 0, 1080, 1920);
+      g.addColorStop(0, '#1B1922');
+      g.addColorStop(0.55, '#141318');
+      g.addColorStop(1, '#0C0B0F');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 1080, 1920);
+      // Warm architectural key-light cone
+      const rg = ctx.createRadialGradient(540 + Math.sin(t * 0.4) * 40, 420, 40, 540, 540, 760);
+      rg.addColorStop(0, 'rgba(217, 164, 65, 0.28)');
+      rg.addColorStop(0.5, 'rgba(217, 164, 65, 0.08)');
+      rg.addColorStop(1, 'rgba(20, 19, 24, 0)');
+      ctx.fillStyle = rg;
+      ctx.fillRect(0, 0, 1080, 1920);
+      // Subtle studio acoustic wall slats
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.025)';
+      for (let x = 60; x < 1080; x += 68) {
+        ctx.fillRect(x, 0, 18, 1920);
+      }
+    } else if (style === 'warm-paper') {
+      const g = ctx.createLinearGradient(0, 0, 1080, 1920);
+      g.addColorStop(0, '#FAF7F0');
+      g.addColorStop(1, '#ECE6D8');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 1080, 1920);
+      const rg = ctx.createRadialGradient(260, 240, 60, 400, 500, 900);
+      rg.addColorStop(0, 'rgba(255, 255, 255, 0.85)');
+      rg.addColorStop(1, 'rgba(217, 164, 65, 0.08)');
+      ctx.fillStyle = rg;
+      ctx.fillRect(0, 0, 1080, 1920);
+    } else if (style === 'sunset-beach') {
+      // Sky
+      const sky = ctx.createLinearGradient(0, 0, 0, 1140);
+      sky.addColorStop(0, '#1D4E7A');
+      sky.addColorStop(0.48, '#5398B8');
+      sky.addColorStop(0.82, '#E9B97D');
+      sky.addColorStop(1, '#F6D6A6');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, 1080, 1140);
+      // Warm sun glow
+      const sun = ctx.createRadialGradient(740, 860, 20, 740, 860, 420);
+      sun.addColorStop(0, 'rgba(255, 247, 214, 0.92)');
+      sun.addColorStop(0.35, 'rgba(253, 200, 122, 0.45)');
+      sun.addColorStop(1, 'rgba(253, 200, 122, 0)');
+      ctx.fillStyle = sun;
+      ctx.fillRect(0, 420, 1080, 720);
+      // Ocean
+      const sea = ctx.createLinearGradient(0, 1120, 0, 1460);
+      sea.addColorStop(0, '#1E6D82');
+      sea.addColorStop(1, '#3BA1AD');
+      ctx.fillStyle = sea;
+      ctx.fillRect(0, 1120, 1080, 360);
+      // Gentle shimmering waves
+      ctx.strokeStyle = 'rgba(255, 250, 235, 0.42)';
+      ctx.lineWidth = 5;
+      for (let i = 0; i < 6; i++) {
+        const y = 1170 + i * 44;
+        const shift = Math.sin(t * 1.4 + i) * 32;
+        ctx.beginPath();
+        ctx.moveTo(120 + shift, y);
+        ctx.quadraticCurveTo(540 + shift, y - 10, 960 + shift, y + 6);
+        ctx.stroke();
+      }
+      // Sand shore
+      const sand = ctx.createLinearGradient(0, 1450, 0, 1920);
+      sand.addColorStop(0, '#E3C396');
+      sand.addColorStop(1, '#C59E6D');
+      ctx.fillStyle = sand;
+      ctx.fillRect(0, 1450, 1080, 470);
+    } else if (style === 'cozy-cafe') {
+      const g = ctx.createLinearGradient(0, 0, 0, 1920);
+      g.addColorStop(0, '#1F1510');
+      g.addColorStop(0.5, '#2C1D14');
+      g.addColorStop(1, '#120C08');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 1080, 1920);
+      // Warm bokeh bulbs
+      const bulbs = [[210, 320, 110], [860, 260, 140], [180, 780, 95], [910, 710, 120], [540, 460, 160]];
+      for (let i = 0; i < bulbs.length; i++) {
+        const [bx, by, br] = bulbs[i];
+        const pulse = 0.85 + 0.15 * Math.sin(t * 1.2 + i);
+        const rg = ctx.createRadialGradient(bx, by, 8, bx, by, br * pulse);
+        rg.addColorStop(0, 'rgba(255, 206, 124, 0.55)');
+        rg.addColorStop(0.5, 'rgba(217, 134, 52, 0.18)');
+        rg.addColorStop(1, 'rgba(217, 134, 52, 0)');
+        ctx.fillStyle = rg;
+        ctx.fillRect(bx - br, by - br, br * 2, br * 2);
+      }
+    } else if (style === 'cosmic-motion') {
+      const g = ctx.createLinearGradient(0, 0, 1080, 1920);
+      g.addColorStop(0, '#161129');
+      g.addColorStop(0.5, '#251742');
+      g.addColorStop(1, '#0F172A');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 1080, 1920);
+      const neb = ctx.createRadialGradient(620, 520, 40, 540, 620, 720);
+      neb.addColorStop(0, 'rgba(217, 164, 65, 0.30)');
+      neb.addColorStop(0.5, 'rgba(139, 92, 246, 0.22)');
+      neb.addColorStop(1, 'rgba(15, 23, 42, 0)');
+      ctx.fillStyle = neb;
+      ctx.fillRect(0, 0, 1080, 1920);
+      // Drifting stars
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+      for (let i = 0; i < 42; i++) {
+        const sx = ((i * 197 + t * (12 + (i % 5) * 6)) % 1080);
+        const sy = ((i * 313) % 1500);
+        const r = 1.5 + (i % 3);
+        ctx.beginPath();
+        ctx.arc(sx, sy, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+
+  function renderCaptions(t) {
+    if (!WORDS.length || PLAN.captions === 'none') return '';
+    const capStyle = PLAN.captions || 'bold-yellow';
+    const preset = PLAN.preset || 'bold-yellow';
+    const groupSize = Number(PLAN.captionWordsPerLine || (capStyle === 'bold-yellow' ? 3 : 4));
+
+    // Find current word index
+    let activeIdx = -1;
+    for (let i = 0; i < WORDS.length; i++) {
+      if (t >= WORDS[i].start - 0.04 && t <= WORDS[i].end + 0.14) {
+        activeIdx = i;
+        break;
+      }
+    }
+    if (activeIdx < 0) return '';
+
+    const groupStart = Math.floor(activeIdx / groupSize) * groupSize;
+    const chunk = WORDS.slice(groupStart, groupStart + groupSize);
+
+    // Smart Y placement so captions never collide with proof cards or split seam
+    let topY = 1480;
+    if (preset === 'chatgpt-split') topY = 885;
+    else if (preset === 'sticky-proof' || preset === 'checklist-numbers') topY = 1520;
+    else if (typeof PLAN.captionY === 'number') topY = PLAN.captionY;
+
+    const cls = `cap-${capStyle}`;
+    const items = chunk.map((w, k) => {
+      const isOn = (groupStart + k) === activeIdx;
+      if (capStyle === 'word-box') {
+        return `<span class="w-chip ${isOn ? 'w-on' : ''}">${esc(w.text)}</span>`;
+      }
+      return `<span class="${isOn ? 'w-on' : ''}">${esc(w.text)}</span>`;
+    }).join(' ');
+
+    return `<div class="caption-zone ${cls}" style="top:${topY}px">${items}</div>`;
+  }
+
+  function renderOrbit(t, pass) {
+    const cfg = PLAN.orbit;
+    if (!cfg || !cfg.items || !cfg.items.length) return '';
+    if (cfg.start !== undefined && t < cfg.start) return '';
+    if (cfg.end !== undefined && t > cfg.end) return '';
+
+    const items = cfg.items;
+    const speed = Number(cfg.speed || 1.15);
+    const pt = sampleTrack(t);
+    const cx = (cfg.cx !== undefined ? cfg.cx : pt.cx) * 1080;
+    const cy = (cfg.cy !== undefined ? cfg.cy : Math.min(0.48, pt.cy + 0.06)) * 1920;
+    const rx = Number(cfg.rx || 400);
+    const ry = Number(cfg.ry || 115);
+
+    let html = '';
+    for (let i = 0; i < items.length; i++) {
+      const angle = (t * speed) + (i * (Math.PI * 2) / items.length);
+      const sinA = Math.sin(angle);
+      const isBehind = sinA < 0;
+      if ((pass === 'behind' && !isBehind) || (pass === 'front' && isBehind)) continue;
+
+      const x = cx + Math.cos(angle) * rx;
+      const y = cy + sinA * ry;
+      const depthScale = 0.78 + 0.34 * ((sinA + 1) * 0.5);
+      const opacity = isBehind ? 0.84 : 1.0;
+      const isActive = sinA > 0.72;
+      html += `<div class="orbit-pill ${isActive ? 'active' : ''}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;opacity:${opacity};transform:translate(-50%,-50%) scale(${depthScale.toFixed(3)})">${esc(items[i])}</div>`;
+    }
+    return html;
+  }
+
+  function renderBehind(t) {
+    // 1. Resolve active background world (either static plan.bgStyle or timed plan.bgScenes[])
+    let bgStyle = PLAN.bgStyle || 'none';
+    let sceneLabel = PLAN.bgLabel || '';
+    if (Array.isArray(PLAN.bgScenes) && PLAN.bgScenes.length) {
+      for (const sc of PLAN.bgScenes) {
+        if (t >= sc.start && (sc.end === undefined || t < sc.end)) {
+          bgStyle = sc.style || bgStyle;
+          sceneLabel = sc.label || '';
+        }
+      }
+    }
+    drawProceduralBg(bgStyle, t);
+
+    let html = '';
+    if (sceneLabel) {
+      html += `<div class="scene-pill">${esc(sceneLabel)}</div>`;
+    }
+
+    // 2. Behind-speaker Hype Cut slam headlines
+    const beats = PLAN.beats || [];
+    for (const b of beats) {
+      if (t < b.start || t >= b.end) continue;
+      if (b.kind === 'hype-slam') {
+        const p = easeOutBack((t - b.start) / 0.28);
+        const scale = 0.65 + 0.35 * p;
+        const opacity = clamp((t - b.start) / 0.12, 0, 1);
+        const top = b.top || 150;
+        html += `<div class="hype-wrap" style="top:${top}px;opacity:${opacity.toFixed(3)};transform:scale(${scale.toFixed(3)})">`;
+        if (b.tag) html += `<div class="hype-tag">${esc(b.tag)}</div>`;
+        if (b.headline) html += `<div class="hype-word">${esc(b.headline)}</div>`;
+        if (b.sub) html += `<div class="hype-sub">${esc(b.sub)}</div>`;
+        html += `</div>`;
+      } else if (b.kind === 'polaroids' && Array.isArray(b.cards)) {
+        const positions = [
+          { x: 64, y: 250, rot: -11 },
+          { x: 676, y: 270, rot: 10 },
+          { x: 94, y: 690, rot: -7 },
+          { x: 650, y: 710, rot: 8 },
+        ];
+        b.cards.forEach((card, idx) => {
+          const delay = idx * 0.16;
+          if (t < b.start + delay) return;
+          const p = easeOutBack((t - b.start - delay) / 0.32);
+          const pos = positions[idx % positions.length];
+          const src = card.image && ASSETS[card.image] ? ASSETS[card.image] : null;
+          const media = src
+            ? `<img class="polaroid-img" src="${src}" alt="">`
+            : `<div class="polaroid-img">${esc(card.title || card.caption || '')}</div>`;
+          html += `<div class="polaroid" style="left:${pos.x}px;top:${pos.y}px;transform:rotate(${pos.rot}deg) scale(${(0.5 + 0.5 * p).toFixed(3)});opacity:${clamp(p, 0, 1).toFixed(3)}">${media}<div class="polaroid-cap">${esc(card.caption || '')}</div></div>`;
+        });
+      }
+    }
+
+    // 3. Orbiting captions back half
+    html += renderOrbit(t, 'behind');
+
+    behindEl.innerHTML = html;
+  }
+
+  function renderFront(t) {
+    bgCtx.clearRect(0, 0, 1080, 1920);
+    let html = '';
+
+    // 1. Persistent Top Hook Headline (checklist-numbers / headline-numbers)
+    if (PLAN.topHeadline) {
+      const hl = PLAN.topHeadlineHighlight || '';
+      let txt = esc(PLAN.topHeadline);
+      if (hl) {
+        const re = new RegExp(`(${hl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'i');
+        txt = txt.replace(re, '<span class="hl">$1</span>');
+      }
+      html += `<div class="top-headline-bar"><div class="top-headline-pill">${txt}</div></div>`;
+    }
+
+    // 2. ChatGPT / Claude Live-Prompt Split Panel (Top 44%)
+    if (PLAN.preset === 'chatgpt-split' && PLAN.promptSplit) {
+      const ps = PLAN.promptSplit;
+      const appName = ps.app || 'ChatGPT';
+      const fullText = String(ps.prompt || '');
+      const typeStart = Number(ps.start || 0.3);
+      const typeEnd = Number(ps.end || Math.max(typeStart + 2.0, (PLAN.duration || 15) - 2.0));
+      const frac = clamp((t - typeStart) / Math.max(0.5, typeEnd - typeStart), 0, 1);
+      const chars = Math.floor(fullText.length * frac);
+      const visible = fullText.slice(0, chars);
+      const blink = Math.floor(t * 2.4) % 2 === 0;
+      html += `
+        <div class="prompt-panel">
+          <div class="prompt-topbar">
+            <div class="prompt-app-badge"><span class="prompt-dot"></span><span>${esc(appName)}</span></div>
+            <div class="prompt-status">${frac < 1 ? 'typing prompt...' : 'ready'}</div>
+          </div>
+          <div class="prompt-box">
+            <div class="prompt-text">${esc(visible)}${blink ? '<span class="prompt-cursor"></span>' : ''}</div>
+            <div class="prompt-footer">
+              <span>${esc(ps.hint || 'Copy-paste prompt')}</span>
+              <div class="prompt-send">${ICONS.arrow}</div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    // 3. Sticky Top Icon Strip (sticky-proof)
+    if (Array.isArray(PLAN.stickyIcons) && PLAN.stickyIcons.length) {
+      let activeIdx = 0;
+      PLAN.stickyIcons.forEach((ic, idx) => {
+        if (ic.start !== undefined && t >= ic.start) activeIdx = idx;
+      });
+      html += '<div class="sticky-strip">' + PLAN.stickyIcons.map((ic, idx) => `
+        <div class="sticky-item ${idx === activeIdx ? 'active' : ''}">
+          <div class="sticky-icon-box">${ICONS[ic.icon] || ICONS.spark}</div>
+          <div class="sticky-label">${esc(ic.label || '')}</div>
+        </div>
+      `).join('') + '</div>';
+    }
+
+    // 4. Numbered Checklist Board
+    if (PLAN.checklist && Array.isArray(PLAN.checklist.items)) {
+      const ch = PLAN.checklist;
+      const visibleItems = ch.items.filter(it => t >= (it.start ?? 0));
+      if (visibleItems.length) {
+        let activeIdx = visibleItems.length - 1;
+        html += `<div class="checklist-board" style="top:${ch.top || 890}px">` + visibleItems.map((it, idx) => {
+          const p = easeOutCubic((t - (it.start ?? 0)) / 0.25);
+          return `<div class="checklist-row ${idx === activeIdx ? 'active' : ''}" style="opacity:${p.toFixed(3)};transform:translateY(${((1 - p) * 20).toFixed(1)}px)"><span class="checklist-num">${idx + 1}</span><span>${esc(it.text)}</span></div>`;
+        }).join('') + '</div>';
+      }
+    }
+
+    // 5. Timed Foreground Beats (proof cards, chat prompt toasts, tracked pins)
+    for (const b of (PLAN.beats || [])) {
+      if (t < b.start || t >= b.end) continue;
+      const p = easeOutBack((t - b.start) / 0.28);
+      if (b.kind === 'proof-card') {
+        let inner = '';
+        if (b.title) inner += `<div class="proof-title">${esc(b.title)}</div>`;
+        if (b.image && ASSETS[b.image]) {
+          inner += `<img class="proof-img" src="${ASSETS[b.image]}" alt="">`;
+        } else if (Array.isArray(b.bars)) {
+          inner += b.bars.map(row => `
+            <div class="proof-bar-row">
+              <div class="proof-bar-head"><span>${esc(row.label)}</span><strong>${esc(row.value)}</strong></div>
+              <div class="proof-bar-track"><div class="proof-bar-fill" style="width:${clamp((row.pct || 0) * clamp((t - b.start) / 0.45, 0, 1), 2, 100).toFixed(1)}%"></div></div>
+            </div>`).join('');
+        }
+        html += `<div class="proof-card" style="top:${b.top || 940}px;opacity:${clamp(p, 0, 1).toFixed(3)};transform:scale(${(0.88 + 0.12 * p).toFixed(3)})">${inner}</div>`;
+      } else if (b.kind === 'chat-prompt') {
+        html += `
+          <div class="chat-toast" style="top:${b.top || 230}px;opacity:${clamp(p, 0, 1).toFixed(3)};transform:translateY(${((1 - clamp(p, 0, 1)) * -24).toFixed(1)}px)">
+            <div class="chat-toast-text">${esc(b.text || '')}</div>
+            <div class="chat-toast-btn">${ICONS.arrow}</div>
+          </div>`;
+      } else if (b.kind === 'pin') {
+        const pt = sampleTrack(t);
+        const anchor = b.anchor || 'track';
+        let px = (b.x !== undefined ? b.x : pt.cx) * 1080;
+        let py = (b.y !== undefined ? b.y : (anchor === 'head' ? pt.headTopY : pt.cy)) * 1920;
+        px += Number(b.offsetX || 0);
+        py += Number(b.offsetY || 0);
+        const imgHtml = b.image && ASSETS[b.image] ? `<img src="${ASSETS[b.image]}" alt="">` : '';
+        html += `<div class="pin-card ${b.dark ? 'dark' : ''}" style="left:${px.toFixed(1)}px;top:${py.toFixed(1)}px;opacity:${clamp(p, 0, 1).toFixed(3)};transform:translate(-50%,-50%) scale(${(0.6 + 0.4 * p).toFixed(3)})">${imgHtml}<span>${esc(b.label || '')}</span></div>`;
+      }
+    }
+
+    // 6. Orbiting captions front half
+    html += renderOrbit(t, 'front');
+
+    // 7. Word-synced captions
+    html += renderCaptions(t);
+
+    // 8. Optional closing CTA bar (final 2.5s or custom start/end)
+    if (PLAN.cta && PLAN.cta.text) {
+      const ctaStart = PLAN.cta.start !== undefined ? PLAN.cta.start : Math.max(0, (PLAN.duration || 15) - 2.6);
+      const ctaEnd = PLAN.cta.end !== undefined ? PLAN.cta.end : (PLAN.duration || 999);
+      if (t >= ctaStart && t <= ctaEnd) {
+        const p = easeOutBack((t - ctaStart) / 0.28);
+        const posStyle = PLAN.preset === 'chatgpt-split' ? 'top:735px;bottom:auto;' : '';
+        html += `<div class="cta-bar" style="${posStyle}opacity:${clamp(p, 0, 1).toFixed(3)};transform:scale(${(0.8 + 0.2 * p).toFixed(3)})"><div class="cta-pill">${esc(PLAN.cta.text)}</div></div>`;
+      }
+    }
+
+    frontEl.innerHTML = html;
+  }
+
+  window.renderFrame = (t, layer) => {
+    if (layer === 'behind') {
+      frontEl.innerHTML = '';
+      renderBehind(t);
+    } else {
+      behindEl.innerHTML = '';
+      renderFront(t);
+    }
+    return true;
+  };
+})();
+</script>
+</body>
+</html>

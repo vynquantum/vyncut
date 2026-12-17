@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS & editors
+.DS_Store
+Thumbs.db
+*.swp
+
+# Local renders & test outputs
+work/
+renders/
+qa/
+raw/
+edit-plan.json
+edit-plan.md
