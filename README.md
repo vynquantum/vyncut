@@ -1,5 +1,9 @@
 # VynCut
 
+<p align="center">
+  <img src="assets/vyncut-hero.png" alt="VynCut — Free Local AI Talking-Head Video Editor Skill" width="100%" />
+</p>
+
 **Free, 100% local AI talking-head video editor skill for Claude Code, Antigravity, OpenAI Codex, and Cursor.**
 
 Drop raw phone takes, chat what you want in plain English, and export finished `1080×1920` 30fps Reels & Shorts — with **zero timelines, zero paid API keys, zero subscriptions, and zero `npm install` bloat.**
